@@ -22,10 +22,4 @@ public class Aggregator {
         }
         return records;
     }
-
-    public DataRecord fetch(String name, Map<String, String> params) throws IOException, InterruptedException {
-        ApiSource source = sources.get(name);
-        if (source == null) throw new IllegalArgumentException("Неизвестный API: " + name);
-        return source.fetch(params);
-    }
 }
