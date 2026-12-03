@@ -22,11 +22,19 @@ public class CsvStorage implements Storage {
         this.mapper = mapper;
     }
 
+
     public List<DataRecord> load() throws IOException {
-        if (!Files.exists(path)) return new ArrayList<>();
-        return mapper.readerFor(DataRecord.class).with(schema)
-                .<DataRecord>readValues(path.toFile()).readAll();
+        if (!Files.exists(path)) {
+            return new ArrayList<>();
+        }
+
+        try (var rows = mapper.readerFor(DataRecord.class)
+                .with(schema)
+                .<DataRecord>readValues(path.toFile())) {
+            return rows.readAll();
+        }
     }
+
 
     public void save(List<DataRecord> records, boolean append) throws IOException {
         List<DataRecord> all = append ? load() : new ArrayList<>();

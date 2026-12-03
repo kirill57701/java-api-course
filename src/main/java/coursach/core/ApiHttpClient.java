@@ -12,8 +12,11 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.Map;
 import java.util.stream.Collectors;
+import java.util.logging.Logger;
 
 public class ApiHttpClient {
+    private static final Logger LOGGER =
+            Logger.getLogger(ApiHttpClient.class.getName());
     private final HttpClient http;
     private final ObjectMapper json;
 
@@ -31,10 +34,20 @@ public class ApiHttpClient {
                 .header("User-Agent", "CourseAggregator/1.0")
                 .timeout(Duration.ofSeconds(15))
                 .GET().build();
-        HttpResponse<String> response = http.send(request, HttpResponse.BodyHandlers.ofString());
+
+        LOGGER.info("Отправка GET " + uri);
+
+        HttpResponse<String> response =
+                http.send(request, HttpResponse.BodyHandlers.ofString());
+
         if (response.statusCode() != 200) {
-            throw new IOException("HTTP " + response.statusCode() + " от " + uri);
+            throw new ApiException(
+                    "HTTP " + response.statusCode() + " от " + uri
+            );
         }
+
+        LOGGER.info("Получен HTTP " + response.statusCode());
+
         return json.readTree(response.body());
     }
 

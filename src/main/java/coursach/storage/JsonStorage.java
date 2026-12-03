@@ -20,7 +20,7 @@ public class JsonStorage implements Storage {
 
     public List<DataRecord> load() throws IOException {
         if (!Files.exists(path)) return new ArrayList<>();
-        return mapper.readValue(path.toFile(), new TypeReference<List<DataRecord>>() {});
+        return mapper.readValue(path.toFile(), new TypeReference<>() {});
     }
 
     public void save(List<DataRecord> records, boolean append) throws IOException {

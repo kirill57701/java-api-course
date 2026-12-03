@@ -7,6 +7,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import java.io.IOException;
 import java.time.Instant;
 import java.util.Map;
+import coursach.core.ApiException;
 
 public class WeatherSource implements ApiSource {
     private final ApiHttpClient client;
@@ -24,7 +25,7 @@ public class WeatherSource implements ApiSource {
     public DataRecord fetch(Map<String, String> params) throws IOException, InterruptedException {
         JsonNode json = client.get("https://api.open-meteo.com/v1/forecast", params);
         JsonNode temperature = json.path("current").path("temperature_2m");
-        if (temperature.isMissingNode()) throw new IOException("Нет температуры в ответе Open-Meteo");
+        if (temperature.isMissingNode()) throw new ApiException("Нет температуры в ответе Open-Meteo");
         return new DataRecord(name(), params.toString(),
                 "Температура: " + params.get("latitude") + ", " + params.get("longitude"),
                 temperature.asText() + " °C", Instant.now().toString());
