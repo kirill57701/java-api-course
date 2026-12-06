@@ -12,11 +12,8 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.Map;
 import java.util.stream.Collectors;
-import java.util.logging.Logger;
 
 public class ApiHttpClient {
-    private static final Logger LOGGER =
-            Logger.getLogger(ApiHttpClient.class.getName());
     private final HttpClient http;
     private final ObjectMapper json;
 
@@ -35,7 +32,6 @@ public class ApiHttpClient {
                 .timeout(Duration.ofSeconds(15))
                 .GET().build();
 
-        LOGGER.info("Отправка GET " + uri);
 
         HttpResponse<String> response =
                 http.send(request, HttpResponse.BodyHandlers.ofString());
@@ -46,7 +42,6 @@ public class ApiHttpClient {
             );
         }
 
-        LOGGER.info("Получен HTTP " + response.statusCode());
 
         return json.readTree(response.body());
     }

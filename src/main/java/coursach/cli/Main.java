@@ -10,36 +10,30 @@ import java.net.http.HttpTimeoutException;
 import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import coursach.core.ApiException;
 
 public class Main {
-    private static final Logger LOGGER =
-            Logger.getLogger(Main.class.getName());
-
     public static void main(String[] args) {
         try {
             run(args);
         } catch (IllegalArgumentException e) {
-            LOGGER.log(Level.WARNING, "Неверные аргументы", e);
+            System.err.println("Неверные аргументы: " + e.getMessage());
             System.exit(1);
         } catch (HttpTimeoutException e) {
-            LOGGER.log(Level.SEVERE, "Превышено время ожидания API", e);
+            System.err.println("Превышено время ожидания API: " + e.getMessage());
             System.exit(1);
         } catch (ApiException e) {
-            LOGGER.log(Level.SEVERE, "Ошибка внешнего API", e);
+            System.err.println("Ошибка внешнего API: " + e.getMessage());
             System.exit(1);
         } catch (IOException e) {
-            LOGGER.log(Level.SEVERE, "Ошибка HTTP или файла", e);
+            System.err.println("Ошибка ввода-вывода: " + e.getMessage());
             System.exit(1);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-            LOGGER.log(Level.SEVERE, "Запрос прерван", e);
+            System.err.println("Запрос прерван: " + e.getMessage());
             System.exit(1);
         }
     }
-
     private static void run(String[] args)
             throws IOException, InterruptedException {
 
@@ -63,8 +57,7 @@ public class Main {
 
                 List<DataRecord> records = AppFactory.aggregator().collect(names);
                 storage.save(records, args[3].equals("append"));
-
-                LOGGER.info("Сохранено записей: " + records.size() + ". Файл: " + path);
+                System.out.println("Сохранено записей: " + records.size() + ". Файл: " + path);
             }
 
             case "read" -> {
@@ -80,7 +73,7 @@ public class Main {
 
                 for (DataRecord record : storage.load()) {
                     if (source.equals("all") || record.source().equals(source)) {
-                        LOGGER.info(record.toString());
+                        System.out.println(record);
                     }
                 }
             }

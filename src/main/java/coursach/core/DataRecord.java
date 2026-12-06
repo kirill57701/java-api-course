@@ -6,4 +6,4 @@ public record DataRecord(
         String title,
         String value,
         String collectedAt
-) { }
+) {}
