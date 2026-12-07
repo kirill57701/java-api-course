@@ -12,10 +12,7 @@ import java.util.List;
 public class CsvStorage implements Storage {
     private final Path path;
     private final CsvMapper mapper;
-    private final CsvSchema schema = CsvSchema.builder()
-            .addColumn("source").addColumn("query").addColumn("title")
-            .addColumn("value").addColumn("collectedAt")
-            .setUseHeader(true).build();
+    private final CsvSchema schema = CsvSchema.builder().addColumn("source").addColumn("query").addColumn("title").addColumn("value").addColumn("collectedAt").setUseHeader(true).build();
 
     public CsvStorage(Path path, CsvMapper mapper) {
         this.path = path;
@@ -28,9 +25,7 @@ public class CsvStorage implements Storage {
             return new ArrayList<>();
         }
 
-        try (var rows = mapper.readerFor(DataRecord.class)
-                .with(schema)
-                .<DataRecord>readValues(path.toFile())) {
+        try (var rows = mapper.readerFor(DataRecord.class).with(schema).<DataRecord>readValues(path.toFile())) {
             return rows.readAll();
         }
     }

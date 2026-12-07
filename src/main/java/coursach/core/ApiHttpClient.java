@@ -23,14 +23,9 @@ public class ApiHttpClient {
     }
 
     public JsonNode get(String url, Map<String, String> params) throws IOException, InterruptedException {
-        String query = params.entrySet().stream()
-                .map(e -> encode(e.getKey()) + (e.getValue().isEmpty() ? "" : "=" + encode(e.getValue())))
-                .collect(Collectors.joining("&"));
+        String query = params.entrySet().stream().map(e -> encode(e.getKey()) + (e.getValue().isEmpty() ? "" : "=" + encode(e.getValue()))).collect(Collectors.joining("&"));
         URI uri = URI.create(url + (query.isEmpty() ? "" : "?" + query));
-        HttpRequest request = HttpRequest.newBuilder(uri)
-                .header("User-Agent", "CourseAggregator/1.0")
-                .timeout(Duration.ofSeconds(15))
-                .GET().build();
+        HttpRequest request = HttpRequest.newBuilder(uri).header("User-Agent", "CourseAggregator/1.0").timeout(Duration.ofSeconds(15)).GET().build();
 
 
         HttpResponse<String> response =
