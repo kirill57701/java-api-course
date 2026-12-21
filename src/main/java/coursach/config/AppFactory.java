@@ -1,13 +1,8 @@
 package coursach.config;
 
-import coursach.core.Aggregator;
-import coursach.core.ApiHttpClient;
-import coursach.sources.BooksSource;
-import coursach.sources.JokeSource;
-import coursach.sources.WeatherSource;
-import coursach.storage.CsvStorage;
-import coursach.storage.JsonStorage;
-import coursach.storage.Storage;
+import coursach.core.*;
+import coursach.sources.*;
+import coursach.storage.*;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.csv.CsvMapper;
 import java.net.http.HttpClient;
