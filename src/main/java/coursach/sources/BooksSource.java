@@ -7,11 +7,9 @@ import java.time.Instant;
 import java.util.Map;
 
 public class BooksSource implements ApiSource {
-    private final ApiHttpClient client;
+    private final ApiHttpClient cli;
 
-    public BooksSource(ApiHttpClient client) {
-        this.client = client;
-    }
+    public BooksSource(ApiHttpClient cli) {this.cli = cli;}
 
     public String name() { return "books"; }
 
@@ -20,7 +18,7 @@ public class BooksSource implements ApiSource {
     }
 
     public DataRecord fetch(Map<String, String> params) throws IOException, InterruptedException {
-        JsonNode json = client.get("https://openlibrary.org/search.json", params);
+        JsonNode json = cli.get("https://openlibrary.org/search.json", params);
         JsonNode book = json.path("docs").path(0);
         if (book.isMissingNode()) throw new ApiException("Open Library не нашла книги");
         return new DataRecord(name(), params.toString(), book.path("title").asText(),

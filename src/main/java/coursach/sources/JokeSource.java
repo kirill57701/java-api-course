@@ -7,11 +7,9 @@ import java.time.Instant;
 import java.util.Map;
 
 public class JokeSource implements ApiSource {
-    private final ApiHttpClient client;
+    private final ApiHttpClient cli;
 
-    public JokeSource(ApiHttpClient client) {
-        this.client = client;
-    }
+    public JokeSource(ApiHttpClient cli) {this.cli = cli;}
 
     public String name() { return "jokes"; }
 
@@ -20,7 +18,7 @@ public class JokeSource implements ApiSource {
     }
 
     public DataRecord fetch(Map<String, String> params) throws IOException, InterruptedException {
-        JsonNode json = client.get("https://v2.jokeapi.dev/joke/Programming", params);
+        JsonNode json = cli.get("https://v2.jokeapi.dev/joke/Programming", params);
         if (json.path("error").asBoolean()) {
             throw new ApiException("JokeAPI: " + json.path("message").asText());
         }
