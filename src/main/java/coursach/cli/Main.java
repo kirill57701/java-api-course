@@ -38,31 +38,24 @@ public class Main {
             throws IOException, InterruptedException {
 
         if (args.length == 0) {
-            help();
             return;
         }
 
-        switch (args[0]) {
-            case "collect" -> {
-                if (args.length < 4 || args.length > 5 ||
-                        (!args[3].equals("new") && !args[3].equals("append"))) {
-                    help();
-                    throw new IllegalArgumentException("Неверная команда collect");
-                }
-
-                String format = args[2];
-                Path path = Path.of(args.length == 5 ? args[4] : "data." + format);
-                Storage storage = AppFactory.storage(format, path);
-                List<String> names = Arrays.asList(args[1].split(","));
-
-                List<DataRecord> records = AppFactory.aggregator().collect(names);
-                storage.save(records, args[3].equals("append"));
-                System.out.println("Сохранено записей: " + records.size() + ". Файл: " + path);
+        if (args[0] == "collect") {
+            if (args.length < 4 || args.length > 5 || (!args[3].equals("new") && !args[3].equals("append"))) {
+                throw new IllegalArgumentException("collect error");
             }
 
-            case "read" -> {
+            String format = args[2];
+            Path path = Path.of(args.length == 5 ? args[4] : "data." + format);
+            Storage storage = AppFactory.storage(format, path);
+            List<String> names = Arrays.asList(args[1].split(","));
+
+            List<DataRecord> records = AppFactory.aggregator().collect(names);
+            storage.save(records, args[3].equals("append"));
+            System.out.println("Сохранено записей: " + records.size() + ". Файл: " + path);
+        } else if (args[0] == "read") {
                 if (args.length < 2 || args.length > 4) {
-                    help();
                     throw new IllegalArgumentException("Неверная команда read");
                 }
 
@@ -79,16 +72,8 @@ public class Main {
             }
 
             default -> {
-                help();
-                throw new IllegalArgumentException("Неизвестная команда: " + args[0]);
+                throw new IllegalArgumentException("command eror: " + args[0]);
             }
         }
-    }
-
-    private static void help() {
-        System.out.println("""
-                Команды:
-                  collect <weather,jokes,books> <json|csv> <new|append> [файл]
-                  read <json|csv> [all|weather|jokes|books] [файл]""");
     }
 }
