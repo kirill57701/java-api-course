@@ -17,7 +17,7 @@ public class Aggregator {
         List<DataRecord> records = new ArrayList<>();
         for (String name : names) {
             ApiSource source = sources.get(name);
-            if (source == null) throw new IllegalArgumentException("Неизвестный API: " + name);
+            if (source == null) throw new IllegalArgumentException("api not found: " + name);
             records.add(source.fetch(source.defPrm()));
         }
         return records;

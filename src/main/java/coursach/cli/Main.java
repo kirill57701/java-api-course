@@ -21,7 +21,7 @@ public class Main {
         } catch (HttpTimeoutException e) {
             System.err.println("api time err:" + e.getMessage());
             System.exit(1);
-        } catch (ApiException e) {
+        } catch (ApiExcept e) {
             System.err.println("out api err: " + e.getMessage());
             System.exit(1);
         } catch (IOException e) {

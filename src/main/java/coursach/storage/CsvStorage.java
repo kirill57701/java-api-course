@@ -10,30 +10,24 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CsvStorage implements Storage {
-    private final Path path;
-    private final CsvMapper mapper;
-    private final CsvSchema schema = CsvSchema.builder().addColumn("source").addColumn("query").addColumn("title").addColumn("value").addColumn("collectedAt").setUseHeader(true).build();
-
-    public CsvStorage(Path path, CsvMapper mapper) {
-        this.path = path;
-        this.mapper = mapper;
+    private final Path pth;
+    private final CsvMapper map;
+    private final CsvSchema sch = CsvSchema.builder().addColumn("source").addColumn("query").addColumn("title").addColumn("value").addColumn("collectedAt").setUseHeader(true).build();
+    public CsvStorage(Path pth, CsvMapper map) {
+        this.pth = pth;
+        this.map = map;
     }
-
-
     public List<DataRecord> load() throws IOException {
-        if (!Files.exists(path)) {
+        if (!Files.exists(pth)) {
             return new ArrayList<>();
         }
-
-        try (var rows = mapper.readerFor(DataRecord.class).with(schema).<DataRecord>readValues(path.toFile())) {
+        try (var rows = map.readerFor(DataRecord.class).with(sch).<DataRecord>readValues(pth.toFile())) {
             return rows.readAll();
         }
     }
-
-
     public void save(List<DataRecord> records, boolean append) throws IOException {
         List<DataRecord> all = append ? load() : new ArrayList<>();
         all.addAll(records);
-        mapper.writer(schema).writeValue(path.toFile(), all);
+        map.writer(sch).writeValue(pth.toFile(), all);
     }
 }

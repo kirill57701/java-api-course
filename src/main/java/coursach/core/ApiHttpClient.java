@@ -32,8 +32,8 @@ public class ApiHttpClient {
                 http.send(request, HttpResponse.BodyHandlers.ofString());
 
         if (response.statusCode() != 200) {
-            throw new ApiException(
-                    "HTTP " + response.statusCode() + " от " + uri
+            throw new ApiExcept(
+                    "HTTP " + response.statusCode() + " from " + uri
             );
         }
 
