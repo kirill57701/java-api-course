@@ -10,7 +10,7 @@ import java.util.*;
 public class CsvStorage implements Storage {
     private final Path pth;
     private final CsvMapper map;
-    private final CsvSchema sch = CsvSchema.builder().addColumn("source").addColumn("query").addColumn("title").addColumn("value").addColumn("collectedAt").setUseHeader(true).build();
+    private final CsvSchema sch = CsvSchema.builder().addColumn("inp").addColumn("txt").addColumn("val").setUseHeader(true).build();
     public CsvStorage(Path pth, CsvMapper map) {
         this.pth = pth;
         this.map = map;
