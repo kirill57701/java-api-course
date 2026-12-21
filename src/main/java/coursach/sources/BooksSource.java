@@ -3,7 +3,6 @@ package coursach.sources;
 import coursach.core.*;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.io.IOException;
-import java.time.Instant;
 import java.util.Map;
 
 public class BooksSource implements ApiSource {
@@ -17,11 +16,10 @@ public class BooksSource implements ApiSource {
         return Map.of("title", "Java", "limit", "1");
     }
 
-    public DataRecord fetch(Map<String, String> params) throws IOException, InterruptedException {
-        JsonNode json = cli.get("https://openlibrary.org/search.json", params);
+    public DataRecord fetch(Map<String, String> prm) throws IOException, InterruptedException {
+        JsonNode json = cli.get("https://openlibrary.org/search.json", prm);
         JsonNode book = json.path("docs").path(0);
-        if (book.isMissingNode()) throw new ApiException("Open Library не нашла книги");
-        return new DataRecord(name(), params.toString(), book.path("title").asText(),
-                book.path("author_name").path(0).asText("Автор неизвестен"), Instant.now().toString());
+        if (book.isMissingNode()) throw new ApiException("no books in open lib");
+        return new DataRecord(name(), book.path("title").asText(), book.path("author_name").path(0).asText("author not found"));
     }
 }

@@ -3,7 +3,6 @@ package coursach.sources;
 import coursach.core.*;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.io.IOException;
-import java.time.Instant;
 import java.util.Map;
 
 public class JokeSource implements ApiSource {
@@ -25,8 +24,7 @@ public class JokeSource implements ApiSource {
         String joke = json.path("type").asText().equals("single")
                 ? json.path("joke").asText()
                 : json.path("setup").asText() + " " + json.path("delivery").asText();
-        if (joke.isBlank()) throw new ApiException("JokeAPI вернул пустой ответ");
-        return new DataRecord(name(), params.toString(), "Шутка о программировании",
-                joke, Instant.now().toString());
+        if (joke.isBlank()) throw new ApiException("no out in jokes");
+        return new DataRecord(name(),"program joke", joke);
     }
 }

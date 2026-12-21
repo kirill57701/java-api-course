@@ -3,7 +3,6 @@ package coursach.sources;
 import coursach.core.*;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.io.IOException;
-import java.time.Instant;
 import java.util.Map;
 
 public class WeatherSource implements ApiSource {
@@ -23,8 +22,6 @@ public class WeatherSource implements ApiSource {
         JsonNode json = cli.get("https://api.open-meteo.com/v1/forecast", prm);
         JsonNode temp = json.path("current").path("temperature_2m");
         if (temp.isMissingNode()) throw new ApiException("No temp");
-        return new DataRecord(name(), prm.toString(),
-                "temp: " + prm.get("latitude") + ", " + prm.get("longitude"),
-                temp.asText() + " °C", Instant.now().toString());
+        return new DataRecord(name(), "temp: " + prm.get("latitude") + ", " + prm.get("longitude"), temp.asText() + " °C");
     }
 }
