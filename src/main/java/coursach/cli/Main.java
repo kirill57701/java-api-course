@@ -55,7 +55,7 @@ public class Main {
             strg.save(recs, args[3].equals("append"));
         } else if (args[0].equals("read")) {
             if (args.length < 2 || args.length > 4) {
-                throw new IllegalArgumentException("Неверная команда read");
+                throw new IllegalArgumentException(" read error");
             }
             String fmt = args[1];
             String src;
