@@ -1,0 +1,13 @@
+/home/kirill/java-api-course/src/main/java/coursach/cli/Main.java
+/home/kirill/java-api-course/src/main/java/coursach/config/AppFactory.java
+/home/kirill/java-api-course/src/main/java/coursach/core/Aggregator.java
+/home/kirill/java-api-course/src/main/java/coursach/core/ApiExcept.java
+/home/kirill/java-api-course/src/main/java/coursach/core/ApiHttpClient.java
+/home/kirill/java-api-course/src/main/java/coursach/core/ApiSource.java
+/home/kirill/java-api-course/src/main/java/coursach/core/DataRecord.java
+/home/kirill/java-api-course/src/main/java/coursach/sources/BooksSource.java
+/home/kirill/java-api-course/src/main/java/coursach/sources/JokeSource.java
+/home/kirill/java-api-course/src/main/java/coursach/sources/WeatherSource.java
+/home/kirill/java-api-course/src/main/java/coursach/storage/CsvStorage.java
+/home/kirill/java-api-course/src/main/java/coursach/storage/JsonStorage.java
+/home/kirill/java-api-course/src/main/java/coursach/storage/Storage.java
