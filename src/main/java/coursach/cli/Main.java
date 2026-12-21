@@ -42,20 +42,21 @@ public class Main {
             if (args.length < 4 || args.length > 5 || (!args[3].equals("new") && !args[3].equals("append"))) {
                 throw new IllegalArgumentException("collect error");
             }
-
             String fmt = args[2];
-            Path path = Path.of(args.length == 5 ? args[4] : "data." + fmt);
-            Storage storage = AppFactory.storage(fmt, path);
-            List<String> names = Arrays.asList(args[1].split(","));
-
-            List<DataRecord> records = AppFactory.aggregator().collect(names);
-            storage.save(records, args[3].equals("append"));
-            System.out.println("Сохранено записей: " + records.size() + ". Файл: " + path);
+            Path pth;
+            if (args.length == 5) {
+                pth = Path.of(args[4]);
+            } else {
+                pth = Path.of("data." + fmt);
+            }
+            Storage strg = AppFactory.storage(fmt, pth);
+            List<String> nam = Arrays.asList(args[1].split(","));
+            List<DataRecord> records = AppFactory.aggregator().collect(nam);
+            strg.save(records, args[3].equals("append"));
         } else if (args[0].equals("read")) {
             if (args.length < 2 || args.length > 4) {
                 throw new IllegalArgumentException("Неверная команда read");
             }
-
             String format = args[1];
             String source = args.length >= 3 ? args[2] : "all";
             Path path = Path.of(args.length == 4 ? args[3] : "data." + format);
