@@ -57,14 +57,23 @@ public class Main {
             if (args.length < 2 || args.length > 4) {
                 throw new IllegalArgumentException("Неверная команда read");
             }
-            String format = args[1];
-            String source = args.length >= 3 ? args[2] : "all";
-            Path path = Path.of(args.length == 4 ? args[3] : "data." + format);
-            Storage storage = AppFactory.storage(format, path);
-
-            for (DataRecord record : storage.load()) {
-                if (source.equals("all") || record.source().equals(source)) {
-                    System.out.println(record);
+            String fmt = args[1];
+            String src;
+            if (args.length >= 3) {
+                src = args[2];
+            } else {
+                src = "all";
+            }
+            Path pth;
+            if (args.length == 4) {
+                pth = Path.of(args[3]);
+            } else {
+                pth = Path.of("data." + fmt);
+            }
+            Storage strg = AppFactory.storage(fmt, pth);
+            for (DataRecord rec : strg.load()) {
+                if (src.equals("all") || rec.source().equals(src)) {
+                    System.out.println(rec);
                 }
             }
         } else {
