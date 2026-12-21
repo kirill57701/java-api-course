@@ -18,7 +18,7 @@ public class WeatherSource implements ApiSource {
 
     public String name() { return "weather"; }
 
-    public Map<String, String> defaultParams() {
+    public Map<String, String> defPrm() {
         return Map.of("latitude", "52.52", "longitude", "13.41", "current", "temperature_2m");
     }
 

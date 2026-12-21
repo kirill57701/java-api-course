@@ -18,7 +18,7 @@ public class Aggregator {
         for (String name : names) {
             ApiSource source = sources.get(name);
             if (source == null) throw new IllegalArgumentException("Неизвестный API: " + name);
-            records.add(source.fetch(source.defaultParams()));
+            records.add(source.fetch(source.defPrm()));
         }
         return records;
     }

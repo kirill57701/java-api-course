@@ -18,7 +18,7 @@ public class JokeSource implements ApiSource {
 
     public String name() { return "jokes"; }
 
-    public Map<String, String> defaultParams() {
+    public Map<String, String> defPrm() {
         return Map.of("type", "single", "lang", "en", "safe-mode", "");
     }
 

@@ -49,10 +49,10 @@ public class Main {
             } else {
                 pth = Path.of("data." + fmt);
             }
-            Storage strg = AppFactory.storage(fmt, pth);
+            Storage str = AppFactory.storage(fmt, pth);
             List<String> nam = Arrays.asList(args[1].split(","));
             List<DataRecord> recs = AppFactory.aggregator().collect(nam);
-            strg.save(recs, args[3].equals("append"));
+            str.save(recs, args[3].equals("append"));
         } else if (args[0].equals("read")) {
             if (args.length < 2 || args.length > 4) {
                 throw new IllegalArgumentException(" read error");
@@ -70,8 +70,8 @@ public class Main {
             } else {
                 pth = Path.of("data." + fmt);
             }
-            Storage strg = AppFactory.storage(fmt, pth);
-            for (DataRecord rec : strg.load()) {
+            Storage str = AppFactory.storage(fmt, pth);
+            for (DataRecord rec : str.load()) {
                 if (src.equals("all") || rec.source().equals(src)) {
                     System.out.println(rec);
                 }

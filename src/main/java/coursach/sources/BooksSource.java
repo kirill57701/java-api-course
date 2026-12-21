@@ -18,7 +18,7 @@ public class BooksSource implements ApiSource {
 
     public String name() { return "books"; }
 
-    public Map<String, String> defaultParams() {
+    public Map<String, String> defPrm() {
         return Map.of("title", "Java", "limit", "1");
     }
 

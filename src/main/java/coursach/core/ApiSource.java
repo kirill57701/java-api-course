@@ -5,6 +5,6 @@ import java.util.Map;
 
 public interface ApiSource {
     String name();
-    Map<String, String> defaultParams();
-    DataRecord fetch(Map<String, String> params) throws IOException, InterruptedException;
+    Map<String, String> defPrm();
+    DataRecord fetch(Map<String, String> prm) throws IOException, InterruptedException;
 }
