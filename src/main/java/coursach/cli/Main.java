@@ -34,46 +34,40 @@ public class Main {
             System.exit(1);
         }
     }
-    private static void run(String[] args)
-            throws IOException, InterruptedException {
-
+    private static void run(String[] args) throws IOException, InterruptedException {
         if (args.length == 0) {
             return;
         }
-
-        if (args[0] == "collect") {
+        if (args[0].equals("collect")) {
             if (args.length < 4 || args.length > 5 || (!args[3].equals("new") && !args[3].equals("append"))) {
                 throw new IllegalArgumentException("collect error");
             }
 
-            String format = args[2];
-            Path path = Path.of(args.length == 5 ? args[4] : "data." + format);
-            Storage storage = AppFactory.storage(format, path);
+            String fmt = args[2];
+            Path path = Path.of(args.length == 5 ? args[4] : "data." + fmt);
+            Storage storage = AppFactory.storage(fmt, path);
             List<String> names = Arrays.asList(args[1].split(","));
 
             List<DataRecord> records = AppFactory.aggregator().collect(names);
             storage.save(records, args[3].equals("append"));
             System.out.println("Сохранено записей: " + records.size() + ". Файл: " + path);
-        } else if (args[0] == "read") {
-                if (args.length < 2 || args.length > 4) {
-                    throw new IllegalArgumentException("Неверная команда read");
-                }
-
-                String format = args[1];
-                String source = args.length >= 3 ? args[2] : "all";
-                Path path = Path.of(args.length == 4 ? args[3] : "data." + format);
-                Storage storage = AppFactory.storage(format, path);
-
-                for (DataRecord record : storage.load()) {
-                    if (source.equals("all") || record.source().equals(source)) {
-                        System.out.println(record);
-                    }
-                }
+        } else if (args[0].equals("read")) {
+            if (args.length < 2 || args.length > 4) {
+                throw new IllegalArgumentException("Неверная команда read");
             }
 
-            default -> {
-                throw new IllegalArgumentException("command eror: " + args[0]);
+            String format = args[1];
+            String source = args.length >= 3 ? args[2] : "all";
+            Path path = Path.of(args.length == 4 ? args[3] : "data." + format);
+            Storage storage = AppFactory.storage(format, path);
+
+            for (DataRecord record : storage.load()) {
+                if (source.equals("all") || record.source().equals(source)) {
+                    System.out.println(record);
+                }
             }
+        } else {
+            throw new IllegalArgumentException("command eror: " + args[0]);
         }
     }
 }
