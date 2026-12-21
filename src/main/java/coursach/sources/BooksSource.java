@@ -19,7 +19,7 @@ public class BooksSource implements ApiSource {
     public DataRecord fetch(Map<String, String> prm) throws IOException, InterruptedException {
         JsonNode json = cli.get("https://openlibrary.org/search.json", prm);
         JsonNode book = json.path("docs").path(0);
-        if (book.isMissingNode()) throw new ApiException("no books in open lib");
+        if (book.isMissingNode()) throw new ApiExcept("no books in open lib");
         return new DataRecord(name(), book.path("title").asText(), book.path("author_name").path(0).asText("author not found"));
     }
 }

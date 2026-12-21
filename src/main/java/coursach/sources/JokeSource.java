@@ -19,12 +19,12 @@ public class JokeSource implements ApiSource {
     public DataRecord fetch(Map<String, String> params) throws IOException, InterruptedException {
         JsonNode json = cli.get("https://v2.jokeapi.dev/joke/Programming", params);
         if (json.path("error").asBoolean()) {
-            throw new ApiException("JokeAPI: " + json.path("message").asText());
+            throw new ApiExcept("JokeAPI: " + json.path("message").asText());
         }
         String joke = json.path("type").asText().equals("single")
                 ? json.path("joke").asText()
                 : json.path("setup").asText() + " " + json.path("delivery").asText();
-        if (joke.isBlank()) throw new ApiException("no out in jokes");
+        if (joke.isBlank()) throw new ApiExcept("no out in jokes");
         return new DataRecord(name(),"program joke", joke);
     }
 }

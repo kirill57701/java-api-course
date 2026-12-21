@@ -21,7 +21,7 @@ public class WeatherSource implements ApiSource {
     public DataRecord fetch(Map<String, String> prm) throws IOException, InterruptedException {
         JsonNode json = cli.get("https://api.open-meteo.com/v1/forecast", prm);
         JsonNode temp = json.path("current").path("temperature_2m");
-        if (temp.isMissingNode()) throw new ApiException("No temp");
+        if (temp.isMissingNode()) throw new ApiExcept("No temp");
         return new DataRecord(name(), "temp: " + prm.get("latitude") + ", " + prm.get("longitude"), temp.asText() + " °C");
     }
 }

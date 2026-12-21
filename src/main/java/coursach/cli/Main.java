@@ -71,7 +71,7 @@ public class Main {
             }
             Storage str = AppFactory.storage(fmt, pth);
             for (DataRecord rec : str.load()) {
-                if (src.equals("all") || rec.source().equals(src)) {
+                if (src.equals("all") || rec.inp().equals(src)) {
                     System.out.println(rec);
                 }
             }

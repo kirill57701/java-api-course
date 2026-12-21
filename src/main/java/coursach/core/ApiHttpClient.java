@@ -26,21 +26,15 @@ public class ApiHttpClient {
         String query = params.entrySet().stream().map(e -> encode(e.getKey()) + (e.getValue().isEmpty() ? "" : "=" + encode(e.getValue()))).collect(Collectors.joining("&"));
         URI uri = URI.create(url + (query.isEmpty() ? "" : "?" + query));
         HttpRequest request = HttpRequest.newBuilder(uri).header("User-Agent", "CourseAggregator/1.0").timeout(Duration.ofSeconds(15)).GET().build();
-
-
         HttpResponse<String> response =
                 http.send(request, HttpResponse.BodyHandlers.ofString());
-
         if (response.statusCode() != 200) {
             throw new ApiExcept(
                     "HTTP " + response.statusCode() + " from " + uri
             );
         }
-
-
         return json.readTree(response.body());
     }
-
     private static String encode(String text) {
         return URLEncoder.encode(text, StandardCharsets.UTF_8);
     }
