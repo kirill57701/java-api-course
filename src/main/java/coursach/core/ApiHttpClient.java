@@ -22,18 +22,16 @@ public class ApiHttpClient {
         this.json = json;
     }
 
-    public JsonNode get(String url, Map<String, String> params) throws IOException, InterruptedException {
-        String query = params.entrySet().stream().map(e -> encode(e.getKey()) + (e.getValue().isEmpty() ? "" : "=" + encode(e.getValue()))).collect(Collectors.joining("&"));
-        URI uri = URI.create(url + (query.isEmpty() ? "" : "?" + query));
-        HttpRequest request = HttpRequest.newBuilder(uri).header("User-Agent", "CourseAggregator/1.0").timeout(Duration.ofSeconds(15)).GET().build();
-        HttpResponse<String> response =
-                http.send(request, HttpResponse.BodyHandlers.ofString());
-        if (response.statusCode() != 200) {
-            throw new ApiExcept(
-                    "HTTP " + response.statusCode() + " from " + uri
-            );
+    public JsonNode get(String url, Map<String, String> prm) throws IOException, InterruptedException {
+        String param = prm.entrySet().stream().map(e -> encode(e.getKey()) + (e.getValue().isEmpty() ? "" : "=" + encode(e.getValue()))).collect(Collectors.joining("&"));
+        URI uri = URI.create(url + (param.isEmpty() ? "" : "?" + param));
+        HttpRequest req = HttpRequest.newBuilder(uri).header("User-Agent", "CourseAggregator/1.0").timeout(Duration.ofSeconds(15)).GET().build();
+        HttpResponse<String> resp = http.send(req, HttpResponse.BodyHandlers.ofString());
+        if (resp.statusCode() == 200) {
+            return json.readTree(resp.body());
+        } else {
+            throw new ApiExcept("HTTP " + resp.statusCode() + " from " + uri);
         }
-        return json.readTree(response.body());
     }
     private static String encode(String text) {
         return URLEncoder.encode(text, StandardCharsets.UTF_8);
