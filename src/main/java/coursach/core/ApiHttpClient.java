@@ -11,7 +11,8 @@ import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.Map;
-import java.util.stream.Collectors;
+import java.util.List;
+import java.util.ArrayList;
 
 public class ApiHttpClient {
     private final HttpClient http;
@@ -23,7 +24,16 @@ public class ApiHttpClient {
     }
 
     public JsonNode get(String url, Map<String, String> prm) throws IOException, InterruptedException {
-        String param = prm.entrySet().stream().map(e -> encode(e.getKey()) + (e.getValue().isEmpty() ? "" : "=" + encode(e.getValue()))).collect(Collectors.joining("&"));
+        List<String> params = new ArrayList<>();
+        for (var e : prm.entrySet()) {
+            String key = encode(e.getKey());
+            if (e.getValue().isEmpty()) {
+                params.add(key);
+            } else {
+                params.add(key + "=" + encode(e.getValue()));
+            }
+        }
+        String param = String.join("&", params);
         URI uri = URI.create(url + (param.isEmpty() ? "" : "?" + param));
         HttpRequest req = HttpRequest.newBuilder(uri).header("User-Agent", "CourseAggregator/1.0").timeout(Duration.ofSeconds(15)).GET().build();
         HttpResponse<String> resp = http.send(req, HttpResponse.BodyHandlers.ofString());
