@@ -26,7 +26,7 @@ public class AppFactory {
         } else if (fmt.equals("csv")) {
             return new CsvStorage(pth, new CsvMapper());
         } else {
-            throw new IllegalArgumentException("Формат должен быть json или csv");
+            throw new IllegalArgumentException("json or csv need");
         }
     }
 }
