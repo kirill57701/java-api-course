@@ -51,8 +51,8 @@ public class Main {
             }
             Storage strg = AppFactory.storage(fmt, pth);
             List<String> nam = Arrays.asList(args[1].split(","));
-            List<DataRecord> records = AppFactory.aggregator().collect(nam);
-            strg.save(records, args[3].equals("append"));
+            List<DataRecord> recs = AppFactory.aggregator().collect(nam);
+            strg.save(recs, args[3].equals("append"));
         } else if (args[0].equals("read")) {
             if (args.length < 2 || args.length > 4) {
                 throw new IllegalArgumentException("Неверная команда read");
@@ -79,5 +79,6 @@ public class Main {
         } else {
             throw new IllegalArgumentException("command eror: " + args[0]);
         }
+        System.out.println("end");
     }
 }
