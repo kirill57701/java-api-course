@@ -9,7 +9,6 @@ import coursach.storage.CsvStorage;
 import coursach.storage.JsonStorage;
 import coursach.storage.Storage;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.dataformat.csv.CsvMapper;
 import java.net.http.HttpClient;
 import java.nio.file.Path;
@@ -17,16 +16,17 @@ import java.util.List;
 
 public class AppFactory {
     public static Aggregator aggregator() {
-        ApiHttpClient client = new ApiHttpClient(HttpClient.newHttpClient(), new ObjectMapper());
-        return new Aggregator(List.of(
-                new WeatherSource(client), new JokeSource(client), new BooksSource(client)));
+        ApiHttpClient cli = new ApiHttpClient(HttpClient.newHttpClient(), new ObjectMapper());
+        return new Aggregator(List.of(new WeatherSource(cli), new JokeSource(cli), new BooksSource(cli)));
     }
 
-    public static Storage storage(String format, Path path) {
-        return switch (format) {
-            case "json" -> new JsonStorage(path, new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT));
-            case "csv" -> new CsvStorage(path, new CsvMapper());
-            default -> throw new IllegalArgumentException("Формат должен быть json или csv");
-        };
+    public static Storage storage(String fmt, Path pth) {
+        if (fmt.equals("json")) {
+            return new JsonStorage(pth, new ObjectMapper());
+        } else if (fmt.equals("csv")) {
+            return new CsvStorage(pth, new CsvMapper());
+        } else {
+            throw new IllegalArgumentException("Формат должен быть json или csv");
+        }
     }
 }
