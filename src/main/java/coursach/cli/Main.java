@@ -17,20 +17,20 @@ public class Main {
         try {
             run(args);
         } catch (IllegalArgumentException e) {
-            System.err.println("Неверные аргументы: " + e.getMessage());
+            System.err.println("Err args: " + e.getMessage());
             System.exit(1);
         } catch (HttpTimeoutException e) {
-            System.err.println("Превышено время ожидания API: " + e.getMessage());
+            System.err.println("api time err:" + e.getMessage());
             System.exit(1);
         } catch (ApiException e) {
-            System.err.println("Ошибка внешнего API: " + e.getMessage());
+            System.err.println("out api err: " + e.getMessage());
             System.exit(1);
         } catch (IOException e) {
-            System.err.println("Ошибка ввода-вывода: " + e.getMessage());
+            System.err.println("io err: " + e.getMessage());
             System.exit(1);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-            System.err.println("Запрос прерван: " + e.getMessage());
+            System.err.println("req err: " + e.getMessage());
             System.exit(1);
         }
     }
