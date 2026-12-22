@@ -34,7 +34,9 @@ public class ApiHttpClient {
         HttpRequest req = HttpRequest.newBuilder(uri).header("User-Agent", "CourseAggregator/1.0").timeout(Duration.ofSeconds(15)).GET().build();
         HttpResponse<String> resp = http.send(req, HttpResponse.BodyHandlers.ofString());
         if (resp.statusCode() == 200) {
-            return json.readTree(resp.body());
+            JsonNode body = json.readTree(resp.body());
+            if (!body.isObject()) throw new ApiExcept("Expected a JSON object");
+            return body;
         } else {
             throw new ApiExcept("HTTP " + resp.statusCode() + " from " + uri);
         }

@@ -10,14 +10,29 @@ public class JokeSource implements ApiSource {
 
     public JokeSource(ApiHttpClient cli) {this.cli = cli;}
 
+    @Override
     public String name() { return "jokes"; }
 
+    @Override
     public Map<String, String> defPrm() {
         return Map.of("type", "single", "lang", "en", "safe-mode", "");
     }
 
-    public DataRecord fetch(Map<String, String> params) throws IOException, InterruptedException {
-        JsonNode json = cli.get("https://v2.jokeapi.dev/joke/Programming", params);
+    @Override
+    public void validate(Map<String, String> prm) {
+        String type = prm.get("type");
+        if (!"single".equals(type) && !"twopart".equals(type)) {
+            throw new IllegalArgumentException("Expected single or twopart");
+        }
+    }
+
+    @Override
+    public DataRecord fetch(Map<String, String> prm) throws IOException, InterruptedException {
+        JsonNode json = cli.get("https://v2.jokeapi.dev/joke/Programming", prm);
+        return parse(json);
+    }
+
+    private DataRecord parse(JsonNode json) throws ApiExcept {
         if (json.path("error").asBoolean()) {
             throw new ApiExcept("JokeAPI: " + json.path("message").asText());
         }

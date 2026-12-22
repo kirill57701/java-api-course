@@ -1,7 +1,0 @@
-source,query,title,value,collectedAt
-weather,"{longitude=13.41, latitude=52.52, current=temperature_2m}","Температура: 52.52, 13.41","-1.7 °C","2026-12-06T17:24:27.687468794Z"
-jokes,"{safe-mode=, type=single, lang=en}","Шутка о программировании","Eight bytes walk into a bar.
-The bartender asks, ""Can I get you anything?""
-""Yeah,"" reply the bytes.
-""Make us a double.""","2026-12-06T17:24:28.899045888Z"
-books,"{title=Java, limit=1}","Head first Java","Kathy Sierra","2026-12-06T17:24:30.411637447Z"

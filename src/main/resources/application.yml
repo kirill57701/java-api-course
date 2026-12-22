@@ -1,0 +1,29 @@
+server:
+  address: 127.0.0.1
+spring:
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+      accept-float-as-int: false
+logging:
+  file:
+    name: logs/polling.log
+  pattern:
+    file: "%d{HH:mm:ss.SSS} %msg%n"
+
+polling:
+  n: 3
+  t: 60
+  path: data/results
+  format: json
+  mode: append
+  sources:
+    weather:
+      - {latitude: "52.52", longitude: "13.41", current: temperature_2m}
+      - {latitude: "59.94", longitude: "30.31", current: temperature_2m}
+    books:
+      - {title: Java, limit: "1"}
+      - {title: Algorithms, limit: "1"}
+    jokes:
+      - {type: single, lang: en, safe-mode: ""}
+      - {type: twopart, lang: en, safe-mode: ""}
