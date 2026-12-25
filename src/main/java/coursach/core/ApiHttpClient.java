@@ -13,12 +13,10 @@ import java.util.*;
 public class ApiHttpClient {
     private final HttpClient http;
     private final ObjectMapper json;
-
     public ApiHttpClient(HttpClient http, ObjectMapper json) {
         this.http = http;
         this.json = json;
     }
-
     public JsonNode get(String url, Map<String, String> prm) throws IOException, InterruptedException {
         List<String> params = new ArrayList<>();
         for (var e : prm.entrySet()) {
